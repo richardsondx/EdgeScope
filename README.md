@@ -1,21 +1,73 @@
 ![EdgeScope — Exact checks for spectral evidence](docs/gallery/edgescope.svg)
 
-[Quick start](#quick-start) · [Preview gallery](#preview-gallery) · [Input formats](#interface-v1) · [Author](#author) · [MIT license](LICENSE)
+[Try it](#quick-start) · [How it works](#how-three-measurements-can-rule-out-a-gap) · [Gallery](#preview-gallery) · [Inputs](#interface-v1) · [Cite](#citing-the-project) · [Author](#author)
 
-EdgeScope checks whether finite measurements force spectral weight into a proposed empty interval. It uses rational arithmetic, reports the witnesses it finds and returns `UNRESOLVED` when the data do not decide the test.
+# EdgeScope
 
-Runs offline with Python 3.11 or later and the standard library. The checker trusts the supplied bounds. A finite result alone cannot prove a global mass gap.
+**Can a proposed energy gap be too large?** EdgeScope checks whether your correlation data already require an excitation inside an energy range you thought was empty.
+
+In lattice field theory, a weak low-energy signal can be easy to miss in a decay plot. EdgeScope looks for a numerical contradiction to a proposed gap. When it finds one, it reports the measurements involved and a positive lower bound you can check by hand.
+
+Use it to challenge a mass-gap estimate, test a simulation pipeline against known spectra, or check what survives rounding and measurement error. It runs offline with Python 3.11+ and the standard library.
+
+| You have | Use | What it checks |
+|---|---|---|
+| Correlations at equally spaced times | [`moments`](examples/moments.json) | Whether three consecutive values contradict a proposed cutoff |
+| Bounds on Bernstein bin weights | [`bins`](examples/bins.json) | Whether adjacent bins force weight beyond the cutoff |
+| Real-time correlation bounds over whole intervals | [`band`](examples/cells.json) | Whether a weighted integral is positive inside a specified energy band |
 
 ## Quick start
 
-    python3 build.py
-    python3 -IS dist/edgescope.pyz moments examples/moments.json
-    python3 -IS dist/edgescope.pyz bins examples/bins.json
-    python3 -IS dist/edgescope.pyz band examples/cells.json --width 1/2
-    python3 -B -m unittest discover
-    python3 smoke.py
+From the repository root, run the synthetic example.
 
-The moments example finds its first positive lower bound of **1/120 at lag 2**. The supplied spectrum conflicts with the proposed cutoff of 1/2.
+```sh
+python3 -m edgescope moments examples/moments.json
+```
+
+Look for `result.verdict` and the first entry in `result.witnesses`.
+
+```json
+{
+  "verdict": "CUTOFF VIOLATED IF INPUT VALID",
+  "witnesses": [
+    {"word": 1, "lag": 2, "lower": "1/120"}
+  ]
+}
+```
+
+This excerpt shows the first of four witnesses. The example contradicts the proposed gap. A smaller gap could still be possible on the basis of that witness alone.
+
+- **`CUTOFF VIOLATED IF INPUT VALID`** or **`OCCUPIED IF INPUT VALID`** means the supplied assumptions force spectral weight in the tested interval.
+- **`UNRESOLVED`** means the test could not decide. It gives no evidence that the interval is empty.
+- **`INVALID INPUT`** means the checker rejected the data. Check the input contract before interpreting the physics.
+
+All conclusions depend on valid input bounds and a positive spectral measure. The program cannot establish that a simulation represents continuum Yang–Mills theory or prove a global mass gap.
+
+## How three measurements can rule out a gap
+
+An excitation of energy $E$ contributes a factor $z=e^{-\\tau E}$ per time step $\\tau$. Low energies give $z$ close to one. A proposed gap $m$ says every positive-energy contribution should have $z\\leq c=e^{-\\tau m}$. The vacuum has $z=1$.
+
+For the bundled example $\\tau=1$ and $c=1/2$, so the proposed empty energy interval is $(0,\\log 2)$. If that claim holds, $(z-c)(1-z)$ is nonpositive everywhere the spectrum has weight. The vacuum contributes zero. Multiplying by $z^2$ and averaging gives a simple test.
+
+$$
+(1+c)C(3)-cC(2)-C(4)
+=\\frac32\\cdot\\frac14-\\frac12\\cdot\\frac13-\\frac15
+=\\frac1{120}>0.
+$$
+
+That positive sign rules out the proposed empty interval. The number 1/120 is a lower bound on the weighted test value, not an energy estimate. For interval inputs the verifier uses the least favorable endpoints.
+
+## Other ways to run
+
+```sh
+python3 build.py
+python3 -IS dist/edgescope.pyz bins examples/bins.json
+python3 -IS dist/edgescope.pyz band examples/cells.json --width 1/2
+python3 -B -m unittest discover
+python3 smoke.py
+```
+
+[Infinite Cube](https://github.com/richardsondx/infinite-cube/blob/main/EXPORT.md) can export moments and bins from supplied correlation bounds. EdgeScope checks the exported numbers independently. Both tools require you to justify the underlying measurements.
 
 ## Preview gallery
 
@@ -79,6 +131,20 @@ This source tree packages only verifier logic, standalone checks and examples.
 It uses no network or external project at runtime. Run smoke.py after building
 to test the archive outside its source tree with Python isolated mode and site
 packages disabled. [CI](https://github.com/richardsondx/EdgeScope/actions/workflows/test.yml) runs both the unit tests and isolated archive checks.
+
+## Citing the project
+
+```bibtex
+@misc{dackam2026edgescope,
+  author       = {Dackam, Richardson},
+  title        = {{EdgeScope}: A Verifier for Spectral Gap Claims},
+  year         = {2026},
+  howpublished = {GitHub repository},
+  url          = {https://github.com/richardsondx/EdgeScope}
+}
+```
+
+For reproducibility, include the commit or release, command, and input SHA-256 from your report. GitHub citation metadata is in [CITATION.cff](CITATION.cff).
 
 ## Author
 
