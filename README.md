@@ -1,11 +1,12 @@
-# EdgeScope verifier
+![EdgeScope — Exact checks for spectral evidence](docs/gallery/edgescope.svg)
 
-A standalone checker for finite spectral witnesses. Python 3.11+ with no
-third-party runtime dependencies. MIT licensed. Scope covers these verifier
-sources and synthetic fixtures. Legacy dashboards, notebooks and upstream
-projects are outside this distribution.
+[Quick start](#quick-start) · [Preview gallery](#preview-gallery) · [Input formats](#interface-v1) · [Author](#author) · [MIT license](LICENSE)
 
-## Run
+EdgeScope checks whether finite measurements force spectral weight into a proposed empty interval. It uses rational arithmetic, reports the witnesses it finds and returns `UNRESOLVED` when the data do not decide the test.
+
+Runs offline with Python 3.11 or later and the standard library. The checker trusts the supplied bounds. A finite result alone cannot prove a global mass gap.
+
+## Quick start
 
     python3 build.py
     python3 -IS dist/edgescope.pyz moments examples/moments.json
@@ -13,6 +14,30 @@ projects are outside this distribution.
     python3 -IS dist/edgescope.pyz band examples/cells.json --width 1/2
     python3 -B -m unittest discover
     python3 smoke.py
+
+The moments example finds its first positive lower bound of **1/120 at lag 2**. The supplied spectrum conflicts with the proposed cutoff of 1/2.
+
+## Preview gallery
+
+These screenshots show the three bundled synthetic examples. Click a screenshot to enlarge it. To explore the results locally, run `python3 preview.py` and open `dist/preview/moments.html`. The tabs switch examples and each page includes its full JSON report.
+
+### Moments
+
+Highlighted lags identify which sets of three consecutive measurements contradict the cutoff. [Input](examples/moments.json)
+
+[![Moment test with four highlighted starting lags](docs/gallery/moments.png)](docs/gallery/moments.png)
+
+### Bernstein bins
+
+Positive adjacent-bin tests give a combined lower bound of 1/64 on the hinge integral. [Input](examples/bins.json) · [Method](BINS.md)
+
+[![Degree-four histogram and lower bound of one sixty-fourth](docs/gallery/bins.png)](docs/gallery/bins.png)
+
+### Energy band
+
+The tent integral has a strictly positive lower bound, so the supplied data force weight into the open interval (0, 1/2). [Input](examples/cells.json)
+
+[![Energy band test showing a tent integral enclosed between 0.148 and 0.245](docs/gallery/band.png)](docs/gallery/band.png)
 
 ## Interface v1
 
@@ -53,4 +78,10 @@ or a global spectral gap. A hash identifies bytes and provides no authentication
 This source tree packages only verifier logic, standalone checks and examples.
 It uses no network or external project at runtime. Run smoke.py after building
 to test the archive outside its source tree with Python isolated mode and site
-packages disabled. CI configuration is supplied for source hosting.
+packages disabled. [CI](https://github.com/richardsondx/EdgeScope/actions/workflows/test.yml) runs both the unit tests and isolated archive checks.
+
+## Author
+
+**[Richardson Dackam](https://richackam.com)** · Independent researcher in Toronto, Canada
+
+[GitHub](https://github.com/richardsondx) · [LinkedIn](https://www.linkedin.com/in/richardsondx) · [X](https://x.com/RichardsonDx)
