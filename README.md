@@ -45,14 +45,14 @@ All conclusions depend on valid input bounds and a positive spectral measure. Th
 
 ## How three measurements can rule out a gap
 
-An excitation of energy $E$ contributes a factor $z=e^{-\\tau E}$ per time step $\\tau$. Low energies give $z$ close to one. A proposed gap $m$ says every positive-energy contribution should have $z\\leq c=e^{-\\tau m}$. The vacuum has $z=1$.
+An excitation of energy $E$ contributes a factor $z=e^{-\tau E}$ per time step $\tau$. Low energies give $z$ close to one. A proposed gap $m$ says every positive-energy contribution should have $z\leq c=e^{-\tau m}$. The vacuum has $z=1$.
 
-For the bundled example $\\tau=1$ and $c=1/2$, so the proposed empty energy interval is $(0,\\log 2)$. If that claim holds, $(z-c)(1-z)$ is nonpositive everywhere the spectrum has weight. The vacuum contributes zero. Multiplying by $z^2$ and averaging gives a simple test.
+For the bundled example $\tau=1$ and $c=1/2$, so the proposed empty energy interval is $(0,\log 2)$. If that claim holds, $(z-c)(1-z)$ is nonpositive everywhere the spectrum has weight. The vacuum contributes zero. Multiplying by $z^2$ and averaging gives a simple test.
 
 $$
 (1+c)C(3)-cC(2)-C(4)
-=\\frac32\\cdot\\frac14-\\frac12\\cdot\\frac13-\\frac15
-=\\frac1{120}>0.
+=\frac32\cdot\frac14-\frac12\cdot\frac13-\frac15
+=\frac1{120}>0.
 $$
 
 That positive sign rules out the proposed empty interval. The number 1/120 is a lower bound on the weighted test value, not an energy estimate. For interval inputs the verifier uses the least favorable endpoints.
