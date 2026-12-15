@@ -1,0 +1,36 @@
+{
+  "cut": "1/2",
+  "kind": "synthetic",
+  "context": {
+    "group": "abstract",
+    "hierarchy": "control",
+    "character": "single",
+    "tau": "1",
+    "enumeration": "toy",
+    "source": "test_bernstein.py"
+  },
+  "levels": [
+    {
+      "degree": 2,
+      "rows": [
+        [
+          "1/256",
+          "3/128",
+          "9/256"
+        ]
+      ]
+    },
+    {
+      "degree": 4,
+      "rows": [
+        [
+          "1/4096",
+          "3/1024",
+          "27/2048",
+          "27/1024",
+          "81/4096"
+        ]
+      ]
+    }
+  ]
+}
